@@ -105,7 +105,7 @@ if st.session_state.show_instructions:
 
 **Previous Student Website**
 
-**NASA SOOT—ICARTT Downloader + CSV Converter**
+**[NASA SOOT—ICARTT Downloader + CSV Converter](https://finalsootconversiongraphing-jkwbdcb4k3ebzi9lpuqrwd.streamlit.app/)**
 
 A tool developed in Spring 2026 by Grant Bailey, Maggie Gonzalez, and Greyson Willhite to convert NASA SOOT data to CSV format.
 
