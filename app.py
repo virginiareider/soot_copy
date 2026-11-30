@@ -94,6 +94,19 @@ if st.session_state.show_instructions:
 - It aims to facilitate research in a classroom setting by allowing students to view interactive visualizations made from interesting datasets.
 - This dashboard was built by expanding on the work done by a previous team using their website as a starting point.
 """
+
+""""
+Previous Student Website: 
+NASA SOOT—ICARTT Downloader + CSV Converter  
+A tool developed in Spring 2026 by Grant Bailey, Maggie Gonzalez, Greyson Willhite to convert 
+NASA SOOT Data to csv format.  
+Contact Information: 
+Ping Jing 
+Loyola University Chicago, School of Environmental Sustainability 
+1032 W Sheridan Rd, Chicago, IL 60660 
+pjing@luc.edu
+
+"""
     )
     st.stop()
 
