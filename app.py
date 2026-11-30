@@ -49,12 +49,6 @@ if st.session_state.show_instructions:
         unsafe_allow_html=True,
     )
 
-    st.markdown(
-        """
-<h2 style="font-size: 2rem;">Frequently Asked Questions</h2>
-"""
-    )
-
     actions_left, actions_right = st.columns(2)
     with actions_left:
         if INSTRUCTIONS_PDF.exists():
@@ -84,6 +78,12 @@ if st.session_state.show_instructions:
         "[ASDC | SOOT SOOT Browse Interface](https://asdc.larc.nasa.gov/soot/browse)"
     )
 
+    st.markdown(
+        """
+<h2 style="font-size: 2rem;">Frequently Asked Questions</h2>
+""",
+        unsafe_allow_html=True,
+    )
     st.markdown(
         """
 - The ozone layer is a region of Earth’s stratosphere that contains a high concentration of ozone (O3) relative to the rest of the atmosphere.
