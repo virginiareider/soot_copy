@@ -43,7 +43,15 @@ if "show_instructions" not in st.session_state:
 if st.session_state.show_instructions:
     st.markdown(
         """
-**Developed by: Virginia Reider, Raphael Doh-Nani, and Niurika Gonzalez**
+<h1 style="font-size: 3rem; margin-bottom: 0.5rem;">NASA Ozone and Temperature Profiles</h1>
+<p style="font-size: 1.35rem; font-weight: 600;">Developed by: Virginia Reider, Raphael Doh-Nani, and Niurika Gonzalez</p>
+""",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        """
+<h2 style="font-size: 2rem;">Frequently Asked Questions</h2>
 """
     )
 
