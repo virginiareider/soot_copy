@@ -24,6 +24,7 @@ PROJECT_DIR = Path(__file__).resolve().parent
 PROCESSED_DIR = PROJECT_DIR / "datasets" / "processed"
 SOURCE_DIR = PROJECT_DIR / "datasets" / "Data_Nasa_Soot"
 INSTRUCTIONS_PDF = SOURCE_DIR / "Nasa Profiles Dashboard Instructions.pdf"
+SCREENSHOT = SOURCE_DIR / "Screenshot 2026-11-30 103935.png"
 
 
 @st.cache_data(show_spinner=False)
@@ -40,22 +41,52 @@ if "show_instructions" not in st.session_state:
     st.session_state.show_instructions = True
 
 if st.session_state.show_instructions:
-    st.title("NASA Ozone Profiles · Instructions")
-    if INSTRUCTIONS_PDF.exists():
-        for page_number, page_image in enumerate(load_instruction_pages(INSTRUCTIONS_PDF), start=1):
-            st.image(page_image, caption=f"Instructions · page {page_number}", width="stretch")
-        st.download_button(
-            "Download instructions PDF",
-            data=INSTRUCTIONS_PDF.read_bytes(),
-            file_name=INSTRUCTIONS_PDF.name,
-            mime="application/pdf",
-        )
-    else:
-        st.error(f"Instructions PDF not found: {INSTRUCTIONS_PDF.name}")
-    if st.button("Enter dashboard", type="primary", disabled=not INSTRUCTIONS_PDF.exists()):
-        st.session_state.dashboard_entered = True
-        st.session_state.show_instructions = False
-        st.rerun()
+    st.markdown(
+        """
+**Developed by: Virginia Reider, Raphael Doh-Nani, and Niurika Gonzalez**
+"""
+    )
+
+    actions_left, actions_right = st.columns(2)
+    with actions_left:
+        if INSTRUCTIONS_PDF.exists():
+            st.download_button(
+                "Download instructions",
+                data=INSTRUCTIONS_PDF.read_bytes(),
+                file_name=INSTRUCTIONS_PDF.name,
+                mime="application/pdf",
+                use_container_width=True,
+            )
+        else:
+            st.error(f"Instructions PDF not found: {INSTRUCTIONS_PDF.name}")
+    with actions_right:
+        if st.button(
+            "Enter dashboard",
+            type="primary",
+            use_container_width=True,
+            disabled=not INSTRUCTIONS_PDF.exists(),
+        ):
+            st.session_state.dashboard_entered = True
+            st.session_state.show_instructions = False
+            st.rerun()
+
+    if SCREENSHOT.exists():
+        st.image(SCREENSHOT, use_container_width=True)
+    st.markdown(
+        "[ASDC | SOOT SOOT Browse Interface](https://asdc.larc.nasa.gov/soot/browse)"
+    )
+
+    st.markdown(
+        """
+- The ozone layer is a region of Earth’s stratosphere that contains a high concentration of ozone (O3) relative to the rest of the atmosphere.
+- It acts as Earth’s natural sunscreen by absorbing most of the Sun’s medium-frequency and high-frequency ultraviolet radiation.
+- Ground-level ozone in the troposphere can be dangerous because it acts as a harmful air pollutant created by human activity.
+- The tropopause is the atmospheric boundary layer that separates the troposphere from the stratosphere.
+- This dashboard was made to improve accessibility and readability of NASA campaigns data related to Earth’s ozone and temperature.
+- It aims to facilitate research in a classroom setting by allowing students to view interactive visualizations made from interesting datasets.
+- This dashboard was built by expanding on the work done by a previous team using their website as a starting point.
+"""
+    )
     st.stop()
 
 CAMPAIGNS = [
@@ -239,7 +270,7 @@ if not set(required_columns).issubset(profile.columns):
 st.caption(f"{selected_campaign['label']} · {location} · {season} · {resolution} bins")
 st.caption(
     "Dashed tropopause boundary separates the troposphere below from the stratosphere above. "
-    "Its height is adjustable because the real tropopause varies. add more description here"
+    "Its height is adjustable because the real tropopause varies."
 )
 
 maximum_smoothing_m = max(10, min(2000, int(profile["Altitude_km"].max() * 1000)))
