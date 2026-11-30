@@ -24,7 +24,6 @@ PROJECT_DIR = Path(__file__).resolve().parent
 PROCESSED_DIR = PROJECT_DIR / "datasets" / "processed"
 SOURCE_DIR = PROJECT_DIR / "datasets" / "Data_Nasa_Soot"
 INSTRUCTIONS_PDF = SOURCE_DIR / "Nasa Profiles Dashboard Instructions.pdf"
-SCREENSHOT = SOURCE_DIR / "Screenshot 2026-11-30 103935.png"
 
 
 @st.cache_data(show_spinner=False)
@@ -72,12 +71,6 @@ if st.session_state.show_instructions:
             st.session_state.show_instructions = False
             st.rerun()
 
-    if SCREENSHOT.exists():
-        st.image(SCREENSHOT, use_container_width=True)
-    st.markdown(
-        "[ASDC | SOOT SOOT Browse Interface](https://asdc.larc.nasa.gov/soot/browse)"
-    )
-
     st.markdown(
         """
 <h2 style="font-size: 2rem;">Frequently Asked Questions</h2>
@@ -86,26 +79,42 @@ if st.session_state.show_instructions:
     )
     st.markdown(
         """
-- The ozone layer is a region of Earth’s stratosphere that contains a high concentration of ozone (O3) relative to the rest of the atmosphere.
-- It acts as Earth’s natural sunscreen by absorbing most of the Sun’s medium-frequency and high-frequency ultraviolet radiation.
-- Ground-level ozone in the troposphere can be dangerous because it acts as a harmful air pollutant created by human activity.
-- The tropopause is the atmospheric boundary layer that separates the troposphere from the stratosphere.
-- This dashboard was made to improve accessibility and readability of NASA campaigns data related to Earth’s ozone and temperature.
-- It aims to facilitate research in a classroom setting by allowing students to view interactive visualizations made from interesting datasets.
-- This dashboard was built by expanding on the work done by a previous team using their website as a starting point.
-"""
+**What is NASA SOOT?**
 
-""""
-Previous Student Website: 
-NASA SOOT—ICARTT Downloader + CSV Converter  
-A tool developed in Spring 2026 by Grant Bailey, Maggie Gonzalez, Greyson Willhite to convert 
-NASA SOOT Data to csv format.  
-Contact Information: 
-Ping Jing 
-Loyola University Chicago, School of Environmental Sustainability 
-1032 W Sheridan Rd, Chicago, IL 60660 
-pjing@luc.edu
+- NASA's Sub-Orbital Order Tool (SOOT) is developed by the Atmospheric Science Data Center (ASDC).
+- It provides access to atmospheric measurements collected during NASA's suborbital field campaigns.
 
+[NASA SOOT Browse Interface](https://asdc.larc.nasa.gov/soot/browse)
+
+**What is this dashboard?**
+
+- It provides accessible, interactive visualizations of atmospheric ozone and temperature data obtained through NASA SOOT.
+- It supports data exploration, inquiry-based learning, and atmospheric science education at the high school and college levels.
+
+**What is ozone?**
+
+- Ozone (O3) is a trace gas composed of three oxygen atoms. Its role in Earth's atmosphere varies with altitude.
+- Stratospheric ozone protects life on Earth by absorbing harmful ultraviolet (UV) radiation from the Sun.
+- Ground-level ozone is a harmful air pollutant that adversely affects human health and vegetation. It forms through photochemical reactions involving nitrogen oxides (NOx) and volatile organic compounds (VOCs) in the presence of sunlight.
+
+**What is the tropopause?**
+
+- The tropopause is the atmospheric boundary separating the troposphere from the stratosphere.
+- Its altitude varies with latitude, season, and weather conditions.
+- Identifying the tropopause is important for understanding the vertical distribution and transport of atmospheric ozone.
+
+**Previous Student Website**
+
+**NASA SOOT—ICARTT Downloader + CSV Converter**
+
+A tool developed in Spring 2026 by Grant Bailey, Maggie Gonzalez, and Greyson Willhite to convert NASA SOOT data to CSV format.
+
+**Contact Information**
+
+- Ping Jing
+- Loyola University Chicago, School of Environmental Sustainability
+- 1032 W Sheridan Rd, Chicago, IL 60660
+- pjing@luc.edu
 """
     )
     st.stop()
